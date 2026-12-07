@@ -216,3 +216,30 @@ nav{
 
 </body>
 </html>
+
+<!-- JWS-LIVE-START -->
+<script>
+(function(){
+  var css=
+  '.floating-contact>button{position:relative;animation:jwsWig 3.2s ease-in-out infinite,jwsRing 2.4s ease-out infinite}'+
+  '.floating-contact>button:after,.jws-ask:after{content:"● LIVE";position:absolute;top:-9px;right:-8px;background:#16a34a;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:3px 6px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.3)}'+
+  '.jws-ask{position:fixed;left:22px;bottom:22px;z-index:9999;display:flex;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;background:#1e3a8a;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px -6px rgba(30,58,138,.55);animation:jwsWig 3.6s ease-in-out infinite}'+
+  '@keyframes jwsWig{0%,86%,100%{transform:rotate(0)}88%{transform:rotate(-14deg)}91%{transform:rotate(12deg)}94%{transform:rotate(-8deg)}97%{transform:rotate(5deg)}}'+
+  '@keyframes jwsRing{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}80%,100%{box-shadow:0 0 0 18px rgba(34,197,94,0)}}'+
+  '.jws-agent{position:fixed;right:96px;bottom:36px;z-index:9998;background:#fff;color:#2a0a14;border-radius:999px;padding:9px 15px;font:600 13px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;cursor:pointer}'+
+  '.jws-agent i{width:9px;height:9px;border-radius:50%;background:#22c55e;animation:jwsRing 1.8s infinite}'+
+  '@media(max-width:560px){.jws-agent{display:none}.jws-ask{padding:11px 14px;font-size:13px}}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  function go(){
+    var fc=document.querySelector('.floating-contact'),btn=fc&&fc.querySelector('button'),wa=document.querySelector('a[href*="wa.me"]');
+    if(!btn||document.getElementById('jwsAgent'))return;
+    var ag=document.createElement('div');ag.className='jws-agent';ag.id='jwsAgent';ag.innerHTML='<i></i><span>Nadeem is online</span>';document.body.appendChild(ag);
+    var m=['Nadeem is online','Typing…','Ask about link building & SEO','Reply in minutes'],k=0;
+    setInterval(function(){k=(k+1)%m.length;ag.lastChild.textContent=m[k]},2600);
+    ag.addEventListener('click',function(){btn.click()});
+    if(wa){var a=document.createElement('a');a.className='jws-ask';a.target='_blank';a.rel='noopener';a.href=wa.getAttribute('href').split('?')[0]+'?text='+encodeURIComponent('Hi Nadeem, I have a question about link building.');a.innerHTML='💬 Ask Nadeem';document.body.appendChild(a)}
+  }
+  if(document.readyState!=='loading')setTimeout(go,300);else document.addEventListener('DOMContentLoaded',function(){setTimeout(go,300)});
+})();
+</script>
+<!-- JWS-LIVE-END -->
